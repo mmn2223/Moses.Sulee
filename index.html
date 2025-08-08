@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Card</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="card" id="birthdayCard">
+            <div class="card-front">
+                <h2>Happy Birthday!</h2>
+                <div class="man-utd-photo">
+                    <img src="https://files.catbox.moe/ue8fst.jpeg">
+                </div>
+                <p class="click-message">(Click to Open)</p>
+            </div>
+
+            <div class="card-inside">
+                <h3>To the biggest Man U fan,</h3>
+                <p>Hope your day is as fantastic as a Bruno Fernandes goal!</p>
+                <p>Wishing you a year full of victories and joy.</p>
+                <p>Best wishes on your 13th birthday</p>
+                <p>John Klizzy</p>
+            </div>
+        </div>
+    </div>
+
+    <audio id="manutdSong" src="https://files.catbox.moe/yvvayt.mp3"></audio>
+
+    <script>
+        // Get the card element by its ID
+        const card = document.getElementById('birthdayCard');
+        // Get the audio element by its ID
+        const song = document.getElementById('manutdSong');
+
+        // Add a click event listener
+        card.addEventListener('click', function() {
+            // Toggle the 'open' class on and off
+            card.classList.toggle('open');
+            
+            // Check if the card is open
+            if (card.classList.contains('open')) {
+                // If it's open, play the song
+                song.play();
+            } else {
+                // If it's closed, pause the song and reset it
+                song.pause();
+                song.currentTime = 0; // Reset song to the beginning
+            }
+        });
+    </script>
+
+</body>
+</html>
